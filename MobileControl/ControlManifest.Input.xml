@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OS" constructor="MobileControl" version="1.0.1" display-name-key="MobileControl" description-key="MobileControl_Desc" control-type="standard">
+    <external-service-usage enabled="false">
+    </external-service-usage>
+    <property name="phoneValue"
+              display-name-key="Phone_Value"
+              description-key="Phone_Value_Desc"
+              of-type="SingleLine.Phone"
+              usage="bound"
+              required="true" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="components/MobileInput.css" order="1" />
+    </resources>
+  </control>
+</manifest>
