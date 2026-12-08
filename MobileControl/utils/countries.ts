@@ -6,6 +6,11 @@ export interface Country {
 }
 
 export const countries: Country[] = [
+  // ── North America priority ─────────────────────────────────────────────────
+  { name: "Canada",                     iso2: "CA", dialCode: "+1",    flag: "🇨🇦" },
+  { name: "Mexico",                     iso2: "MX", dialCode: "+52",   flag: "🇲🇽" },
+  { name: "USA",                        iso2: "US", dialCode: "+1",    flag: "🇺🇸" },
+
   // ── Gulf / MENA priority ──────────────────────────────────────────────────
   { name: "United Arab Emirates", iso2: "AE", dialCode: "+971",  flag: "🇦🇪" },
   { name: "Saudi Arabia",         iso2: "SA", dialCode: "+966",  flag: "🇸🇦" },
@@ -47,7 +52,6 @@ export const countries: Country[] = [
   { name: "Burundi",                    iso2: "BI", dialCode: "+257",  flag: "🇧🇮" },
   { name: "Cambodia",                   iso2: "KH", dialCode: "+855",  flag: "🇰🇭" },
   { name: "Cameroon",                   iso2: "CM", dialCode: "+237",  flag: "🇨🇲" },
-  { name: "Canada",                     iso2: "CA", dialCode: "+1",    flag: "🇨🇦" },
   { name: "Cape Verde",                 iso2: "CV", dialCode: "+238",  flag: "🇨🇻" },
   { name: "Central African Republic",   iso2: "CF", dialCode: "+236",  flag: "🇨🇫" },
   { name: "Chad",                       iso2: "TD", dialCode: "+235",  flag: "🇹🇩" },
@@ -121,7 +125,6 @@ export const countries: Country[] = [
   { name: "Marshall Islands",           iso2: "MH", dialCode: "+692",  flag: "🇲🇭" },
   { name: "Mauritania",                 iso2: "MR", dialCode: "+222",  flag: "🇲🇷" },
   { name: "Mauritius",                  iso2: "MU", dialCode: "+230",  flag: "🇲🇺" },
-  { name: "Mexico",                     iso2: "MX", dialCode: "+52",   flag: "🇲🇽" },
   { name: "Micronesia",                 iso2: "FM", dialCode: "+691",  flag: "🇫🇲" },
   { name: "Moldova",                    iso2: "MD", dialCode: "+373",  flag: "🇲🇩" },
   { name: "Monaco",                     iso2: "MC", dialCode: "+377",  flag: "🇲🇨" },
@@ -195,7 +198,6 @@ export const countries: Country[] = [
   { name: "Ukraine",                    iso2: "UA", dialCode: "+380",  flag: "🇺🇦" },
   { name: "UK",                         iso2: "GB", dialCode: "+44",   flag: "🇬🇧" },
   { name: "Uruguay",                    iso2: "UY", dialCode: "+598",  flag: "🇺🇾" },
-  { name: "USA",                        iso2: "US", dialCode: "+1",    flag: "🇺🇸" },
   { name: "Uzbekistan",                 iso2: "UZ", dialCode: "+998",  flag: "🇺🇿" },
   { name: "Vanuatu",                    iso2: "VU", dialCode: "+678",  flag: "🇻🇺" },
   { name: "Vatican City",               iso2: "VA", dialCode: "+379",  flag: "🇻🇦" },
