@@ -8,6 +8,11 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      SOLUTION_NAME: ImprovingPhone
+      SOLUTION_VERSION: 1.0.1
+      PUBLISHER_NAME: CodeLaunch
+      PUBLISHER_PREFIX: cl
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,20 +41,29 @@ jobs:
         shell: pwsh
         run: |
           $pac = "$env:USERPROFILE\.dotnet\tools\pac.exe"
-          New-Item -ItemType Directory -Path solution | Out-Null
-          Set-Location solution
-          & $pac solution init --publisher-name OS --publisher-prefix os
+          New-Item -ItemType Directory -Path $env:SOLUTION_NAME | Out-Null
+          Set-Location $env:SOLUTION_NAME
+          & $pac solution init --publisher-name $env:PUBLISHER_NAME --publisher-prefix $env:PUBLISHER_PREFIX
           & $pac solution add-reference --path "$env:GITHUB_WORKSPACE"
+          $sol = Get-ChildItem -Recurse -Filter Solution.xml | Select-Object -First 1
+          (Get-Content $sol.FullName) -replace '<UniqueName>solution</UniqueName>', "<UniqueName>$env:SOLUTION_NAME</UniqueName>" -replace '<Version>[^<]*</Version>', "<Version>$env:SOLUTION_VERSION</Version>" | Set-Content $sol.FullName
 
       - name: Pack solution
         shell: pwsh
         run: |
-          Set-Location solution
+          Set-Location $env:SOLUTION_NAME
           dotnet build --configuration Release
+
+      - name: Rename package
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Recurse -Filter "$env:SOLUTION_NAME*.zip" | Where-Object { $_.FullName -match 'Release' } | Select-Object -First 1
+          New-Item -ItemType Directory -Path package | Out-Null
+          Copy-Item $zip.FullName "package/$($env:SOLUTION_NAME)_$($env:SOLUTION_VERSION).zip"
 
       - name: Upload solution zip
         uses: actions/upload-artifact@v4
         with:
-          name: ImprovingPhone-solution
-          path: solution/bin/Release/*.zip
+          name: ImprovingPhone_1.0.1
+          path: package/ImprovingPhone_1.0.1.zip
           if-no-files-found: error
