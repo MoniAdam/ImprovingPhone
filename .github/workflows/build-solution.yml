@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     env:
       SOLUTION_NAME: ImprovingPhone
-      SOLUTION_VERSION: 1.0.1
+      SOLUTION_VERSION: 1.0.2
       PUBLISHER_NAME: CodeLaunch
       PUBLISHER_PREFIX: cl
     steps:
@@ -64,6 +64,6 @@ jobs:
       - name: Upload solution zip
         uses: actions/upload-artifact@v4
         with:
-          name: ImprovingPhone_1.0.1
-          path: package/ImprovingPhone_1.0.1.zip
+          name: ImprovingPhone_1.0.2
+          path: package/ImprovingPhone_1.0.2.zip
           if-no-files-found: error
